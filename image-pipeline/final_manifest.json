@@ -6655,7 +6655,8 @@
     ],
     "hdOnly": false,
     "index": 69,
-    "addedAt": "2026-04-17"
+    "addedAt": "2026-04-17",
+    "hd": true
   },
   {
     "id": "christmas-background-:71",
@@ -41798,7 +41799,9 @@
       "professional"
     ],
     "hdOnly": false,
-    "addedAt": "2026-09-12"
+    "addedAt": "2026-09-12",
+    "index": 142,
+    "hd": true
   },
   {
     "id": "christmas-backgrounds:rich-green-wall-beautifully-lit-christmas-tree-corner-e7d18793",
@@ -44590,7 +44593,9 @@
       "online presentations"
     ],
     "hdOnly": false,
-    "addedAt": "2026-10-04"
+    "addedAt": "2026-10-04",
+    "index": 145,
+    "hd": true
   },
   {
     "id": "home-office:soft-neutral-wall-light-shadow-gradient-curtain-designed-555947e0",
@@ -51794,7 +51799,9 @@
       "executive video calls"
     ],
     "hdOnly": false,
-    "addedAt": "2026-10-31"
+    "addedAt": "2026-10-31",
+    "index": 144,
+    "hd": true
   },
   {
     "id": "christmas-backgrounds:lobby-interior-christmas-tree-festive-decorations-82a8aa0d",
@@ -52349,7 +52356,9 @@
       "virtual meetings"
     ],
     "hdOnly": false,
-    "addedAt": "2026-10-31"
+    "addedAt": "2026-10-31",
+    "index": 143,
+    "hd": true
   },
   {
     "id": "libraries:library-interior-blue-seating-bookshelves-large-windows-c21d73e5",
