@@ -25,7 +25,7 @@ const rawManifest = require('../../../image-pipeline/final_manifest.json');
 const DL = `('download','cat_image_download','modal_download','zoom_apply','meet_download','email_bonus_download','free_sample_download')`;
 const REV = `('hd_purchase','hd_subscription','license_purchase','logo_purchase')`;
 const PREVIEW = `('cat_image_preview','image_preview','hd_preview_opened')`;
-const HD_INTEREST = `('cat_page_hd_compare_clicked','slider_used','hd_preview_opened','preview_modal_hd_button_click','cat_hd_badge_click','nav_hd_click','hub_hd_compare_click','post_compare_cta_click','rate_limit_hd_click','hd_image_selected','hd_pack_selected','popular_hd_click','blog_hd_cta_clicked','sub_cta_click')`;
+const HD_INTEREST = `('cat_page_hd_compare_clicked','slider_used','hd_preview_opened','preview_modal_hd_button_click','cat_hd_badge_click','cat_header_hd_click','nav_hd_click','hub_hd_compare_click','post_compare_cta_click','rate_limit_hd_click','hd_image_selected','hd_pack_selected','popular_hd_click','blog_hd_cta_clicked','sub_cta_click')`;
 const ET = `(event_at AT TIME ZONE 'America/New_York')`;
 
 const ALLOWED_DAYS = [7, 14, 30, 90, 180, 365];

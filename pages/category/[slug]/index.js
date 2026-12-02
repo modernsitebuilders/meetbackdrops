@@ -29,6 +29,14 @@ import FaqAccordion from '../../../components/FaqAccordion';
 import { seo } from '../../../lib/seo/seo.js';
 import { getFAQs } from '../../../data/faqData.js';
 
+// Per-category HD pitch in the header; categories not listed get the default.
+const CATEGORY_HD_LINKS = {
+  'christmas-backgrounds': [
+    { text: 'HD for holiday video messages, cards & wallpapers', href: '/hd?category=christmas-backgrounds' },
+    { text: "Decorate the whole team's calls — 10 HD sets for $22.99", href: '/hd?category=christmas-backgrounds' },
+  ],
+};
+
 function CategoryContent({ slug, scores = {}, metadata = {}, seoData, collections = [], faqs = [], reviewsData }) {
   const [previewImage, setPreviewImage] = useState(null);
   const {
@@ -47,6 +55,7 @@ function CategoryContent({ slug, scores = {}, metadata = {}, seoData, collection
   if (!category) return null; // unreachable: gated by getStaticProps
 
   const eyebrow = `The Collection · ${category.name}`;
+  const hdLinks = CATEGORY_HD_LINKS[slug];
   const rating = reviewsData?.averageRating;
   const reviewCount = reviewsData?.totalReviews;
   const hasReviews = Boolean(rating && reviewCount);
@@ -91,6 +100,8 @@ function CategoryContent({ slug, scores = {}, metadata = {}, seoData, collection
               h1={seoData.h1}
               eyebrow={eyebrow}
               description={category.description}
+              hdLinks={hdLinks}
+              slug={slug}
             />
 
             <HDComparisonHero slug={slug} images={category.images} scores={scores} />
