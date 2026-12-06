@@ -181,6 +181,8 @@ const IMAGES_BOOKSHELVES_BRIGHT = [
   { filename: 'stylish-bookshelf-books-decorative-items-providing-40efd4e1.webp', title: 'Bookshelves Bright Background 177' },
   { filename: 'cozy-nook-large-bookshelf-filled-books-comfortable-chair-63878fa0.webp', title: 'Bookshelves Bright Background 178' },
   { filename: 'cozy-room-filled-bookshelves-comfortable-chair-natural-light-6aa5a7b8.webp', title: 'Bookshelves Bright Background 179' },
+  { filename: 'well-lit-bookshelf-filled-various-books-decorative-items-7976c92c.webp', title: 'Bookshelves Bright Background 180' },
+  { filename: 'bookshelves-filled-various-books-illuminated-wall-sconce-314fb0e5.webp', title: 'Bookshelves Bright Background 181' },
 ];
 
 // bookshelves-dark: 51 images
@@ -340,6 +342,11 @@ const IMAGES_WALL_SHELVES_BRIGHT = [
   { filename: 'rustic-wall-shelves-various-potted-plants-few-books-creating-82075560.webp', title: 'Wall Shelves Bright Background 100' },
   { filename: 'wooden-bookshelves-filled-various-books-small-plants-323c2e41.webp', title: 'Wall Shelves Bright Background 101' },
   { filename: 'stylish-wall-shelves-decorative-bowls-books-illuminated-780d8aed.webp', title: 'Wall Shelves Bright Background 102' },
+  { filename: 'wall-shelves-displaying-variety-books-vase-flowers-creating-a4b83c3a.webp', title: 'Wall Shelves Bright Background 103' },
+  { filename: 'wooden-wall-shelf-few-books-small-plant-against-blue-wall-d3499e8b.webp', title: 'Wall Shelves Bright Background 104' },
+  { filename: 'wooden-bookshelves-illuminated-warm-lighting-filled-various-107308d8.webp', title: 'Wall Shelves Bright Background 105' },
+  { filename: 'wooden-bookshelves-filled-various-books-illuminated-natural-d8bb0cd1.webp', title: 'Wall Shelves Bright Background 106' },
+  { filename: 'wall-shelves-potted-plants-books-against-textured-white-wall-c36c86ed.webp', title: 'Wall Shelves Bright Background 107' },
 ];
 
 // wall-shelves-dark: 64 images
@@ -784,6 +791,27 @@ const IMAGES_OFFICE_SPACES = [
   { filename: 'sophisticated-office-space-rich-leather-seating-warm-wooden-cd9a45ef.webp', title: 'Office Space Background 371' },
   { filename: 'modern-executive-office-warm-wood-paneling-stylish-desk-12208a85.webp', title: 'Office Space Background 372' },
   { filename: 'stylish-modern-office-wooden-desk-industrial-shelving-large-a1f106b2.webp', title: 'Office Space Background 373' },
+  { filename: 'bright-office-interior-glass-walls-wooden-furniture-plants-52821a21.webp', title: 'Office Space Background 374' },
+  { filename: 'luxurious-executive-office-wooden-bookshelves-leather-chair-6f5538e1.webp', title: 'Office Space Background 375' },
+  { filename: 'warm-wood-paneling-soft-lighting-decorative-plant-corner-e496342a.webp', title: 'Office Space Background 376' },
+  { filename: 'gallery-wall-framed-black-white-photographs-warm-lighting-522ae457.webp', title: 'Office Space Background 377' },
+  { filename: 'sophisticated-wood-paneling-vertical-grooves-modern-light-7f5d8781.webp', title: 'Office Space Background 378' },
+  { filename: 'textured-wall-panels-neutral-tones-subtle-design-suitable-48ca2aa3.webp', title: 'Office Space Background 379' },
+  { filename: 'sophisticated-moss-wall-integrated-wooden-paneling-corporate-32e28b4d.webp', title: 'Office Space Background 380' },
+  { filename: 'spacious-conference-room-natural-light-wooden-chairs-central-d9c04b5d.webp', title: 'Office Space Background 381' },
+  { filename: 'executive-office-large-windows-overlooking-city-skyline-11a754c3.webp', title: 'Office Space Background 382' },
+  { filename: 'spacious-conference-room-glass-walls-wooden-flooring-modern-a2a58978.webp', title: 'Office Space Background 383' },
+  { filename: 'stylish-office-interior-wooden-desks-large-windows-21a2f40f.webp', title: 'Office Space Background 384' },
+  { filename: 'cozy-office-meeting-space-soft-lighting-comfortable-chairs-61f5f426.webp', title: 'Office Space Background 385' },
+  { filename: 'modern-executive-office-leather-sofa-wooden-desk-illuminated-7b40b2ff.webp', title: 'Office Space Background 386' },
+  { filename: 'modern-executive-office-wooden-shelves-desk-soft-lighting-90547f8c.webp', title: 'Office Space Background 387' },
+  { filename: 'industrial-office-space-exposed-brick-walls-wooden-furniture-410ce6d2.webp', title: 'Office Space Background 388' },
+  { filename: 'japanese-inspired-room-tatami-mats-soft-lighting-minimalist-ea14f8a7.webp', title: 'Office Space Background 389' },
+  { filename: 'office-space-vibrant-moss-wall-modern-seating-creating-fresh-27c6c0db.webp', title: 'Office Space Background 390' },
+  { filename: 'cozy-executive-office-two-armchairs-small-table-framed-6e72f07c.webp', title: 'Office Space Background 391' },
+  { filename: 'sophisticated-office-space-green-walls-artwork-leather-2324813e.webp', title: 'Office Space Background 392' },
+  { filename: 'luxurious-executive-office-dark-wood-shelves-filled-books-79697284.webp', title: 'Office Space Background 393' },
+  { filename: 'modern-boardroom-large-wooden-table-stylish-chairs-ambient-77a7b814.webp', title: 'Office Space Background 394' },
 ];
 
 // home-office: 100 images
@@ -958,6 +986,14 @@ const IMAGES_HOME_OFFICE = [
   { filename: 'spacious-home-office-large-windows-showcasing-mountain-view-a944469a.webp', title: 'Home Office Background 168' },
   { filename: 'bright-home-office-desk-chair-plants-large-windows-allowing-a22b2778.webp', title: 'Home Office Background 169' },
   { filename: 'stylish-home-office-wooden-cabinetry-large-desk-natural-96827a5b.webp', title: 'Home Office Background 170' },
+  { filename: 'stylish-home-office-desk-bookshelves-filled-books-potted-5a0b8e69.webp', title: 'Home Office Background 171' },
+  { filename: 'home-office-large-window-overlooking-green-landscape-desk-60d16f7a.webp', title: 'Home Office Background 172' },
+  { filename: 'bright-home-office-wooden-desk-chair-natural-light-window-cf0b2bcd.webp', title: 'Home Office Background 173' },
+  { filename: 'cozy-home-office-wooden-desk-shelves-books-lamp-designed-230986a0.webp', title: 'Home Office Background 174' },
+  { filename: 'modern-office-space-wooden-desk-stylish-chair-abstract-c2bd654d.webp', title: 'Home Office Background 175' },
+  { filename: 'bright-home-office-desk-bookshelves-large-windows-ac8e75f8.webp', title: 'Home Office Background 176' },
+  { filename: 'cozy-library-wooden-shelves-filled-books-desk-natural-light-1c1a9057.webp', title: 'Home Office Background 177' },
+  { filename: 'cozy-home-office-wooden-desk-bookshelves-filled-books-warm-94afb727.webp', title: 'Home Office Background 178' },
 ];
 
 // living-rooms: 39 images
@@ -1032,6 +1068,7 @@ const IMAGES_LIVING_ROOMS = [
   { filename: 'cozy-living-room-sofa-poufs-bookshelves-plants-illuminated-3e4de5fb.webp', title: 'Living Room Background 68' },
   { filename: 'cozy-living-room-large-windows-plants-soft-seating-d132aeec.webp', title: 'Living Room Background 69' },
   { filename: 'bright-living-room-large-windows-city-skyline-view-bd66e74c.webp', title: 'Living Room Background 70' },
+  { filename: 'stylish-living-room-cherry-blossom-tree-wooden-furniture-5857dde0.webp', title: 'Living Room Background 71' },
 ];
 
 // kitchens: 26 images
@@ -1246,6 +1283,8 @@ const IMAGES_URBAN_LOFTS = [
   { filename: 'bright-white-brick-wall-large-windows-allowing-natural-light-5ee765b8.webp', title: 'Urban Loft Background 67' },
   { filename: 'textured-white-brick-wall-industrial-elements-greenery-ef753117.webp', title: 'Urban Loft Background 68' },
   { filename: 'textured-exposed-brick-wall-large-industrial-window-creating-9e7b03c2.webp', title: 'Urban Loft Background 69' },
+  { filename: 'spacious-urban-loft-large-windows-plants-cozy-workspace-desk-d2a7f766.webp', title: 'Urban Loft Background 70' },
+  { filename: 'urban-loft-interior-exposed-brick-walls-string-lights-floral-e0ada586.webp', title: 'Urban Loft Background 71' },
 ];
 
 // gardens-patios: 32 images
@@ -1312,6 +1351,7 @@ const IMAGES_HISTORIC_SPACES = [
   { filename: 'interior-distinct-old-world-feel-d-1f921d5b.webp', title: 'Historic Spaces Background 38' },
   { filename: 'opulent-art-deco-interior-geomet-37ab4b7d.webp', title: 'Historic Spaces Background 39' },
   { filename: 'art-deco-wall-geometric-patterns-warm-lighting-designed-995cc649.webp', title: 'Historic Space Background 25' },
+  { filename: 'elegant-historic-room-large-windows-floral-arrangement-8f6c7b8b.webp', title: 'Historic Space Background 26' },
 ];
 
 // nature-landscapes: 40 images
@@ -1424,6 +1464,11 @@ const IMAGES_LIBRARIES = [
   { filename: 'spacious-library-interior-wooden-bookshelves-large-windows-35745ec9.webp', title: 'Library Background 66' },
   { filename: 'cozy-library-lounge-dark-green-walls-leather-sofas-fireplace-e54f48f4.webp', title: 'Library Background 67' },
   { filename: 'cozy-living-room-bookshelves-soft-seating-fireplace-designed-2625bbf7.webp', title: 'Library Background 68' },
+  { filename: 'wooden-bookshelves-filled-various-books-providing-classic-3a9c225d.webp', title: 'Library Background 69' },
+  { filename: 'wooden-bookshelves-filled-various-books-framed-certificate-4ff21bf6.webp', title: 'Library Background 70' },
+  { filename: 'cozy-library-wooden-shelves-filled-books-fireplace-soft-680cee13.webp', title: 'Library Background 71' },
+  { filename: 'sophisticated-library-wooden-shelves-filled-books-leather-56b060bc.webp', title: 'Library Background 72' },
+  { filename: 'luxurious-library-dark-wooden-shelves-filled-books-leather-c9c7ee3f.webp', title: 'Library Background 73' },
 ];
 
 // christmas-backgrounds: 93 images
@@ -1714,6 +1759,31 @@ const IMAGES_VALENTINES_BACKGROUNDS = [
   { filename: 'two-shelves-filled-books-shades-pink-red-decorated-heart-f1cd84a7.webp', title: 'Valentines Background 18' },
   { filename: 'bright-nook-white-shelves-filled-pink-red-books-heart-shaped-3561aa41.webp', title: 'Valentines Background 19' },
   { filename: 'bookshelves-filled-white-red-books-heart-shaped-decorations-f747120b.webp', title: 'Valentines Background 20' },
+  { filename: 'bright-floral-studio-filled-various-pink-flowers-greenery-3c77697d.webp', title: 'Valentines Background 10' },
+  { filename: 'bright-living-room-white-sofa-pink-pillows-vase-peonies-7fb6c9ca.webp', title: 'Valentines Background 11' },
+  { filename: 'stylish-cafe-interior-vibrant-floral-arrangements-marble-7bad4574.webp', title: 'Valentines Background 12' },
+  { filename: 'soft-pink-wall-floral-arrangement-wooden-shelf-gentle-a670d580.webp', title: 'Valentines Background 13' },
+  { filename: 'bookshelves-filled-red-toned-books-single-rose-vase-creating-ffb8cf68.webp', title: 'Valentines Background 14' },
+  { filename: 'deep-blue-wall-glowing-neon-heart-accent-corner-creating-6ffc776b.webp', title: 'Valentines Background 15' },
+  { filename: 'wooden-bookshelves-filled-red-books-vase-tulips-illuminated-3a8417d8.webp', title: 'Valentines Background 16' },
+  { filename: 'wooden-shelf-books-candles-creating-warm-inviting-ambiance-b477c187.webp', title: 'Valentines Background 17' },
+  { filename: 'sophisticated-office-wall-modern-light-fixture-framed-7dc24754.webp', title: 'Valentines Background 18' },
+  { filename: 'garland-pink-red-hearts-hanging-against-light-colored-wall-995c6b3d.webp', title: 'Valentines Background 19' },
+  { filename: 'sophisticated-red-paneled-wall-elegant-sconces-floral-9bacc911.webp', title: 'Valentines Background 20' },
+  { filename: 'wall-shelves-books-decorative-pottery-softly-lit-setting-048cc6af.webp', title: 'Valentines Background 21' },
+  { filename: 'textured-white-wall-adorned-red-hearts-warm-string-lights-17a81a21.webp', title: 'Valentines Background 22' },
+  { filename: 'gray-office-wall-three-framed-floral-artworks-bouquet-pink-8e767911.webp', title: 'Valentines Background 23' },
+  { filename: 'soft-green-home-office-heart-artwork-pink-flowers-creating-ce140565.webp', title: 'Valentines Background 24' },
+  { filename: 'soft-lavender-wall-framed-artwork-bouquet-pink-flowers-6b1a83c8.webp', title: 'Valentines Background 25' },
+  { filename: 'terracotta-wall-pampas-grass-red-berries-vase-creating-warm-f7655f43.webp', title: 'Valentines Background 26' },
+  { filename: 'neatly-arranged-bookshelf-filled-books-shades-red-pink-4324e532.webp', title: 'Valentines Background 27' },
+  { filename: 'heart-shaped-floral-arrangement-pink-against-white-wall-bcf079b6.webp', title: 'Valentines Background 28' },
+  { filename: 'bright-home-office-cozy-chair-desk-laptop-vase-pink-flowers-975b7220.webp', title: 'Valentines Background 29' },
+  { filename: 'cozy-home-office-floral-wallpaper-desk-vase-roses-bookshelf-c24fc43f.webp', title: 'Valentines Background 30' },
+  { filename: 'cozy-home-office-wooden-desk-bookshelves-filled-books-warm-aba4ace2.webp', title: 'Valentines Background 31' },
+  { filename: 'modern-office-space-heart-themed-wall-design-shades-pink-red-dbde5efe.webp', title: 'Valentines Background 32' },
+  { filename: 'modern-living-room-soft-pink-chairs-white-sofa-decorative-154708a4.webp', title: 'Valentines Background 33' },
+  { filename: 'cozy-home-office-wooden-desk-bookshelves-vase-flowers-d4b9a465.webp', title: 'Valentines Background 34' },
 ];
 
 // easter-backgrounds: 78 images
@@ -2027,6 +2097,9 @@ const IMAGES_WINTER_BACKGROUNDS = [
   { filename: 'bright-conservatory-filled-potted-plants-large-windows-c2bd202b.webp', title: 'Winter Background 120' },
   { filename: 'urban-loft-interior-exposed-brick-walls-large-windows-snow-a5b4d1ff.webp', title: 'Winter Background 121' },
   { filename: 'cozy-library-filled-bookshelves-chair-snowy-landscape-a7242e47.webp', title: 'Winter Background 122' },
+  { filename: 'bright-home-office-large-window-wooden-desk-bookshelves-3820b271.webp', title: 'Winter Background 123' },
+  { filename: 'cozy-living-room-bookshelves-fireplace-large-window-showing-a384b636.webp', title: 'Winter Background 124' },
+  { filename: 'bright-home-office-large-window-overlooking-snowy-landscape-02bf2a5a.webp', title: 'Winter Background 125' },
 ];
 
 // fall-backgrounds: populated by merge-batch.js
@@ -2359,6 +2432,16 @@ const IMAGES_NEUTRAL_BACKGROUNDS = [
   { filename: 'textured-wall-vertical-lines-soft-shadows-suitable-corporate-ec16c8c6.webp', title: 'Neutral & Plain Walls Background 159' },
   { filename: 'softly-textured-neutral-wall-subtle-variations-professional-7173cfcc.webp', title: 'Neutral & Plain Walls Background 160' },
   { filename: 'softly-textured-wall-neutral-tones-horizontal-paneling-4f3f59a6.webp', title: 'Neutral & Plain Walls Background 161' },
+  { filename: 'softly-textured-neutral-wall-framed-artwork-green-plant-7b20200b.webp', title: 'Neutral & Plain Walls Background 162' },
+  { filename: 'soft-gray-wall-decorative-trim-hint-natural-light-window-342913de.webp', title: 'Neutral & Plain Walls Background 163' },
+  { filename: 'warm-neutral-wall-minimalist-shelf-small-plant-books-8e342e53.webp', title: 'Neutral & Plain Walls Background 164' },
+  { filename: 'textured-stone-wall-soft-light-fixture-above-creating-warm-04c13dc1.webp', title: 'Neutral & Plain Walls Background 165' },
+  { filename: 'textured-wooden-wall-decorative-pots-arranged-shelf-creating-3b3bc677.webp', title: 'Neutral & Plain Walls Background 166' },
+  { filename: 'arched-wall-niches-soft-lighting-corporate-office-setting-7dc4bdd0.webp', title: 'Neutral & Plain Walls Background 167' },
+  { filename: 'textured-neutral-wall-soft-shadows-hint-greenery-corner-aca2a8e7.webp', title: 'Neutral & Plain Walls Background 168' },
+  { filename: 'textured-wood-wall-vertical-slats-floral-arrangement-corner-b2069d63.webp', title: 'Neutral & Plain Walls Background 169' },
+  { filename: 'soft-green-wall-textured-finish-natural-light-streaming-ed9bbe95.webp', title: 'Neutral & Plain Walls Background 170' },
+  { filename: 'neutral-wall-shelves-books-vase-designed-professional-10bebab5.webp', title: 'Neutral & Plain Walls Background 171' },
 ];
 
 
