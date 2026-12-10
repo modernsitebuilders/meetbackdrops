@@ -78,11 +78,11 @@ export const blogMetadata = {
   dateModified: "2025-10-09"
 },
 "christmas-backgrounds": {
-    headline: "Free Christmas Virtual Backgrounds for Video Calls 2025",
+    headline: "Free Christmas Virtual Backgrounds for Video Calls 2026",
     description: "Download free Christmas virtual backgrounds for Zoom, Teams, and Google Meet. Festive holiday backgrounds with Christmas trees, decorations, and cozy winter atmosphere for December video calls.",
-    image: "https://assets.streambackdrops.com/webp/christmas-backgrounds/chesterfield-sofa-burgundy-cushions-rustic-coffee-table-925f5cdc.webp",
+    image: "https://assets.streambackdrops.com/webp/christmas-backgrounds/rustic-living-room-christmas-tree-fireplace-cozy-seating-cd248f37.webp",
     datePublished: "2025-11-01",
-    dateModified: "2025-11-01"
+    dateModified: "2026-12-10"
   },
   "lighting-tips": {
     headline: "Perfect Video Call Lighting: Complete Setup Guide 2025",

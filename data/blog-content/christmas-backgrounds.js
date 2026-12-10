@@ -56,7 +56,7 @@ export const christmasBackgroundsContent = () => {
               marginBottom: '1rem',
               lineHeight: '1.2'
             }}>
-              Free Christmas Virtual Backgrounds for Video Calls 2025
+              Free Christmas Virtual Backgrounds for Video Calls 2026
             </h1>
             
             <p style={{
