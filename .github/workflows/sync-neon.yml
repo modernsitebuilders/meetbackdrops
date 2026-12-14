@@ -1,14 +1,16 @@
 name: Sync analytics sheet to Neon
 
-# PRIMARY Sheets→Neon mirror (runs 4x/day, every 6 hours).
+# PRIMARY Sheets→Neon mirror (runs once daily, 05:17 UTC).
 #
 # The per-event live dual-write (lib/neonEvents.mjs) is now DISABLED by default
 # (gated behind NEON_LIVE_WRITE, off) because writing to Neon on every tracked event
 # kept the serverless compute awake continuously and never let it auto-suspend. So
 # this scheduled `npm run data:sync` is now the main way Neon stays current, not just
-# a backstop. Running every 6 hours matches the Google Sheet's own 6-hour Redis flush
-# cadence — the Sheet can't be fresher than that anyway — so batching here loses no
-# data the live writes would have captured, while letting Neon scale to zero between runs.
+# a backstop. Once daily matches the Sheet's own flush (Vercel cron
+# /api/cron/flush-analytics, daily at 00:00 UTC) — the Sheet can't be fresher than that
+# anyway — so batching here loses no data, while letting Neon scale to zero between runs.
+# 05:17 UTC lands after that flush and before refresh-scores.yml (06:47 UTC), which
+# reads Neon, so the daily score refresh sees the newly synced downloads.
 # Each run:
 #   - pulls all new Analytics/Email/Review rows from the Sheet into Neon
 #   - refreshes the low-volume tables (licensing_inquiries has no live-write endpoint)
@@ -35,7 +37,7 @@ name: Sync analytics sheet to Neon
 
 on:
   schedule:
-    - cron: '17 */6 * * *'   # every 6h (4x/day) at :17 past 00/06/12/18 UTC. Matches the Sheet's 6h Redis flush; :17 avoids the top-of-hour stampede.
+    - cron: '17 5 * * *'     # once daily, 05:17 UTC: after the 00:00 UTC Sheet flush, before the 06:47 UTC score refresh; :17 avoids the top-of-hour stampede.
   workflow_dispatch: {}     # manual "Run workflow" for an on-demand reconcile
 
 concurrency:

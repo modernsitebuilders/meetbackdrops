@@ -259,22 +259,23 @@ Bookshelves and Wall Shelves are "merged" categories — they combine bright/dar
 ## Analytics → Neon (queryable mirror)
 
 First-party analytics land in a **Google Sheet** (`GOOGLE_SHEET_ID`) — events queue in
-Redis and `pages/api/cron/flush-analytics.js` batch-appends them every 6 hours. That
+Redis and `pages/api/cron/flush-analytics.js` batch-appends them once daily (Vercel cron, 00:00 UTC). That
 sheet remains the **system of record** for the existing admin dashboards. For
 querying/joins we mirror it into **Neon Postgres** (same pattern as the sister sites
 rightdumpster / remodelcalculators: numbered SQL migrations tracked in a `_migrations`
 table, idempotent upsert-by-hash that keeps a verbatim `source_data jsonb` per row).
 
-**Neon is kept current by a scheduled batch sync (4x/day):**
+**Neon is kept current by a scheduled batch sync (once daily):**
 1. **Scheduled reconciliation (primary).** `.github/workflows/sync-neon.yml` runs
-   `npm run data:sync` **every 6 hours (4x/day)** to pull all new Analytics/Email/Review
+   `npm run data:sync` **once daily at 05:17 UTC** to pull all new Analytics/Email/Review
    rows from the Sheet into Neon and refresh tables with no live-write endpoint
    (`licensing_inquiries`). GitHub Actions, not a Vercel cron (Hobby plan caps those).
    The job is capped at `timeout-minutes` so a future slowdown fails fast and visibly
    instead of creeping back toward the hour mark that broke it in Sept 2026.
-   Every-6h matches the Sheet's own 6-hour Redis flush cadence, so this loses no data
-   a faster path would have captured — and it lets Neon **auto-suspend (scale to zero)
-   between runs** instead of being kept awake.
+   Daily matches the Sheet's own flush (Vercel cron, daily 00:00 UTC), so this loses no
+   data a faster path would have captured — and it lets Neon **auto-suspend (scale to
+   zero) between runs** instead of being kept awake. 05:17 UTC is deliberately after
+   that flush and before `refresh-scores.yml` (06:47 UTC), which reads Neon.
 2. **Live dual-write (OPT-IN, off by default).** The tracking + form endpoints *can*
    write each event straight to Neon at request time via `lib/neonEvents.mjs` (the
    `@neondatabase/serverless` HTTP driver). Wired into the 5 analytics endpoints
@@ -345,7 +346,7 @@ read from the Sheet, `ON CONFLICT (row_hash) DO NOTHING` dedups it — **no doub
 npm scripts via `--env-file-if-exists=.env.local`. The optional **live dual-write** is
 off by default; to turn it on in production set BOTH `NEON_LIVE_WRITE=1` and
 `DATABASE_URL` in **Vercel env** (Production) — without either, the live writes safely
-no-op and Neon stays current via the scheduled sync alone. For the **4x/day reconciliation** Action, add
+no-op and Neon stays current via the scheduled sync alone. For the **daily reconciliation** Action, add
 `DATABASE_URL`, `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_EMAIL`, `GOOGLE_PRIVATE_KEY` as
 **GitHub repo secrets**.
 
