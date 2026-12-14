@@ -237,14 +237,20 @@ async function build(days) {
     salesByMonth: q(`SELECT to_char(date_trunc('month', ${ET}), 'YYYY-MM') AS m, count(*)::int AS n
       FROM analytics_events WHERE is_bot = false AND event_type IN ${REV} AND event_at > ${A} - interval '12 months'
       GROUP BY 1 ORDER BY 1`),
+    // Per term: all sessions, plus sessions with an UNFILTERED zero result
+    // (category 'n=0|f=1' = a facet filter emptied the results, not a gap).
+    // A term counts as a zero-result search only when most of its sessions came
+    // back empty — one miss must not reclassify a term that usually works.
     searches: q(`SELECT lower(trim(filename)) AS k, count(DISTINCT session_id)::int AS sessions,
-        bool_or(event_type = 'search_zero_result') AS zero
+        count(DISTINCT session_id) FILTER (WHERE event_type = 'search_zero_result'
+          AND coalesce(category, '') NOT LIKE '%f=1%')::int AS zero_sessions
       FROM analytics_events WHERE ${evWhere(...cur)} AND event_type IN ('search_query','search_zero_result')
         AND filename IS NOT NULL AND length(trim(filename)) > 1
       GROUP BY 1 ORDER BY 2 DESC LIMIT 60`),
-    searchTotals: q(`SELECT count(DISTINCT session_id) FILTER (WHERE event_type = 'search_query')::int AS searching,
+    searchTotals: q(`SELECT count(DISTINCT session_id) FILTER (WHERE event_type IN ('search_query','search_zero_result'))::int AS searching,
         count(DISTINCT session_id) FILTER (WHERE event_type = 'search_result_click')::int AS clicked,
-        count(DISTINCT session_id) FILTER (WHERE event_type = 'search_zero_result')::int AS zero
+        count(DISTINCT session_id) FILTER (WHERE event_type = 'search_zero_result'
+          AND coalesce(category, '') NOT LIKE '%f=1%')::int AS zero
       FROM analytics_events WHERE ${evWhere(...cur)}`),
     emails: q(`SELECT
         count(*) FILTER (WHERE captured_at > ${cur[0]} AND captured_at <= ${cur[1]})::int AS cur,
@@ -339,7 +345,7 @@ async function build(days) {
     })(),
   };
 
-  const searches = r.searches;
+  const searches = r.searches.map((s) => ({ ...s, zero: s.zero_sessions * 2 > s.sessions }));
   const out = {
     days,
     bucket,
@@ -365,7 +371,7 @@ async function build(days) {
     lastSale: r.lastSale[0] || null,
     salesByMonth: r.salesByMonth,
     stripe,
-    search: { totals: r.searchTotals[0] || {}, top: searches.filter((s) => !s.zero).slice(0, 15), zero: searches.filter((s) => s.zero).slice(0, 15) },
+    search: { totals: r.searchTotals[0] || {}, top: searches.filter((s) => !s.zero).slice(0, 15), zero: searches.filter((s) => s.zero).map((s) => ({ ...s, sessions: s.zero_sessions })).sort((a, b) => b.sessions - a.sessions).slice(0, 15) },
     emails: { ...(r.emails[0] || {}), sources: r.emailSources },
     reviews: { stats: r.reviewStats[0] || {}, recent: r.reviews },
     leads: r.leads,

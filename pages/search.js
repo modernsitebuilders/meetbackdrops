@@ -97,10 +97,11 @@ export default function SearchPage() {
     const id = setTimeout(() => {
       if (lastTrackedQuery.current === q) return;
       lastTrackedQuery.current = q;
-      trackSearchQuery(q, results.length);
+      const filtered = Object.values(filters).some((v) => v.length > 0);
+      trackSearchQuery(q, results.length, filtered);
     }, 900);
     return () => clearTimeout(id);
-  }, [query, prepared, results.length]);
+  }, [query, prepared, results.length, filters]);
 
   const vocab = prepared?.vocab || { themes: [], categories: [], personas: [] };
 
