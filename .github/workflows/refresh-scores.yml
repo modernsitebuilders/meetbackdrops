@@ -5,15 +5,15 @@ name: Refresh popularity scores
 # it if it changed. The push redeploys the site on Vercel, which re-sorts every grid —
 # category, theme, platform, collection, hubs, related images, search, /most-popular.
 #
-# Runs at 06:47 UTC, 30 min after the 06:17 Sheets→Neon sync + bot flagging
-# (sync-neon.yml), so it scores freshly synced, bot-filtered rows.
-# NOT a Vercel cron (Hobby plan caps those) — GitHub Actions, same as sync-neon.
+# Runs as the last job of sync-neon.yml (workflow_call), right after a successful
+# Sheets→Neon sync + bot flagging, so it always scores freshly synced, bot-filtered
+# rows. No schedule of its own: GitHub's cron fired this 12–20 hours late, out of
+# order with the sync. "Run workflow" still works for a manual refresh.
 #
 # Because this bot commits to main daily, `git pull --rebase` before pushing local work.
 
 on:
-  schedule:
-    - cron: '47 6 * * *'
+  workflow_call: {}
   workflow_dispatch: {}
 
 concurrency:

@@ -1,9 +1,14 @@
 /**
  * /api/cron/flush-analytics
  *
- * Runs every 6 hours. Drains the Redis analytics:queue into Google Sheets
+ * Called by the daily Vercel cron (00:00 UTC) and, with CRON_SECRET, by an external
+ * cron-job.org job during the day. Drains the Redis analytics:queue into Google Sheets
  * in a single batch append, replacing the per-request Sheets writes from
  * track-page-view, track-download, track-preview, track-bundle, and analytics.
+ *
+ * The daily Vercel-cron call also starts the Sheets→Neon sync (GitHub Actions
+ * sync-neon.yml, which then refreshes popularity scores), because GitHub's own
+ * schedule for that workflow fires many hours late. See lib/dispatchNeonSync.js.
  *
  * A Redis lock prevents concurrent flushes if a previous run is still in progress.
  * Purchase/subscription rows are highlighted green after each batch write.
@@ -11,6 +16,7 @@
 
 import { google } from 'googleapis';
 import { Redis } from '@upstash/redis';
+import { dispatchNeonSync } from '../../../lib/dispatchNeonSync';
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -23,6 +29,30 @@ const LOCK_KEY  = 'analytics:flush:lock';
 const REVENUE_EVENTS = new Set(['hd_purchase', 'hd_subscription', 'license_purchase', 'logo_purchase']);
 
 export default async function handler(req, res) {
+  // Vercel's own cron sends `user-agent: vercel-cron/1.0` plus an
+  // `x-vercel-cron-schedule` header; the daytime cron-job.org calls send neither.
+  const isDailyVercelRun =
+    String(req.headers['user-agent'] || '').startsWith('vercel-cron/') ||
+    Boolean(req.headers['x-vercel-cron-schedule']);
+  if (!isDailyVercelRun) return flush(req, res);
+
+  // Daily run: flush, then start the Neon sync whichever way the flush ended (queue
+  // empty, lock held, flushed, or failed: the Sheet still holds the rows the daytime
+  // cron-job.org flushes wrote). Skipped only if the request failed auth.
+  let out = { code: 500, body: { error: 'Flush threw' } };
+  const capture = { status(code) { return { json(body) { out = { code, body }; } }; } };
+  try {
+    await flush(req, capture);
+  } catch (e) {
+    console.error('❌ Flush threw:', e.message);
+    out = { code: 500, body: { error: e.message } };
+  }
+  if (out.code === 401) return res.status(401).json(out.body);
+  const neonSync = await dispatchNeonSync();
+  return res.status(out.code).json({ ...out.body, neonSync });
+}
+
+async function flush(req, res) {
   const isVercelCron = req.headers['x-vercel-cron'] === '1';
   const isAuthorized = req.headers.authorization === `Bearer ${process.env.CRON_SECRET}`;
 

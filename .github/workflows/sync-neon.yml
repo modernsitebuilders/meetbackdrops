@@ -1,16 +1,26 @@
 name: Sync analytics sheet to Neon
 
-# PRIMARY Sheets→Neon mirror (runs once daily, 05:17 UTC).
+# PRIMARY Sheets→Neon mirror (once daily), followed by the popularity-score refresh.
+#
+# TRIGGER: the daily Vercel cron (/api/cron/flush-analytics, 00:00–00:59 UTC) starts
+# this workflow via workflow_dispatch (lib/dispatchNeonSync.js, needs GH_DISPATCH_TOKEN
+# in Vercel env). GitHub's own `schedule` trigger fires 5–20 hours late on this repo,
+# so the 05:17 UTC schedule below is only a FALLBACK: a scheduled run skips itself if
+# a dispatched sync (Vercel or manual "Run workflow") succeeded in the last 20 hours.
+# Dispatched runs always run. If dispatch breaks (token missing/expired), no dispatched
+# success exists, so the fallback runs every day on its own.
 #
 # The per-event live dual-write (lib/neonEvents.mjs) is now DISABLED by default
 # (gated behind NEON_LIVE_WRITE, off) because writing to Neon on every tracked event
 # kept the serverless compute awake continuously and never let it auto-suspend. So
 # this scheduled `npm run data:sync` is now the main way Neon stays current, not just
-# a backstop. Once daily matches the Sheet's own flush (Vercel cron
-# /api/cron/flush-analytics, daily at 00:00 UTC) — the Sheet can't be fresher than that
-# anyway — so batching here loses no data, while letting Neon scale to zero between runs.
-# 05:17 UTC lands after that flush and before refresh-scores.yml (06:47 UTC), which
-# reads Neon, so the daily score refresh sees the newly synced downloads.
+# a backstop. The Sheet is appended to by that daily Vercel flush and by daytime
+# cron-job.org flushes; a once-daily sync loses no rows (the watermark picks up
+# everything since the last run), it just means Neon lags by up to a day, and Neon
+# can scale to zero between runs.
+#
+# After a successful sync, the `scores` job runs refresh-scores.yml (a reusable
+# workflow) so the daily score refresh always sees freshly synced, bot-flagged rows.
 # Each run:
 #   - pulls all new Analytics/Email/Review rows from the Sheet into Neon
 #   - refreshes the low-volume tables (licensing_inquiries has no live-write endpoint)
@@ -33,19 +43,48 @@ name: Sync analytics sheet to Neon
 # so it has to be applied by this daily pass. It's monotonic (false→true only) and
 # idempotent, so re-running it daily just flags any newly-arrived bot rows.
 #
-# NOT a Vercel cron (Hobby plan caps those) — GitHub Actions, same as submit-indexnow.
+# The job itself runs on GitHub Actions (too long for a Vercel function); Vercel's cron
+# only kicks it off.
 
 on:
   schedule:
-    - cron: '17 5 * * *'     # once daily, 05:17 UTC: after the 00:00 UTC Sheet flush, before the 06:47 UTC score refresh; :17 avoids the top-of-hour stampede.
-  workflow_dispatch: {}     # manual "Run workflow" for an on-demand reconcile
+    - cron: '17 5 * * *'     # FALLBACK only (see gate job); GitHub fires this hours late. :17 avoids the top-of-hour stampede.
+  workflow_dispatch: {}     # the daily Vercel cron dispatches this; also manual "Run workflow"
 
 concurrency:
   group: sync-neon
   cancel-in-progress: false
 
 jobs:
+  # Fallback guard: only a *scheduled* run can be skipped, and only when a dispatched
+  # run (normally Vercel's) succeeded in the last 20 hours. Scheduled runs are ignored
+  # in that check so a skipped fallback can never cause the next one to skip.
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          last=$(gh run list -R "${{ github.repository }}" --workflow sync-neon.yml \
+            --event workflow_dispatch --status success -L 1 --json createdAt -q '.[0].createdAt // empty')
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 72000 ]; then
+            echo "Last successful sync at $last (<20h ago); skipping fallback run."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   sync:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     # The sync used to run 51-60 min and then die on a dropped connection at the hour
     # mark. After the Sept 2026 rewrite (batched multi-row inserts + a watermarked
@@ -91,3 +130,10 @@ jobs:
         run: npm run flag:bots
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+  scores:
+    needs: sync
+    permissions:
+      contents: write
+    uses: ./.github/workflows/refresh-scores.yml
+    secrets: inherit

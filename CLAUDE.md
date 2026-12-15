@@ -250,7 +250,7 @@ Bookshelves and Wall Shelves are "merged" categories — they combine bright/dar
   - **Stale**: everything else.
   - A new image must never rank among or below images that had their chance and didn't convert. Ties within New go newest-first.
 - **`addedAt`** (YYYY-MM-DD) on every manifest entry drives the New tier; `merge-batch.js` stamps it. Pre-April-2026 images carry `2026-04-17` as an upper bound (backfilled from git history). That date is approximate, so don't quote it as a real add date.
-- **Refresh**: `.github/workflows/refresh-scores.yml` runs `npm run scores:generate` (Neon → file) daily at 06:47 UTC and commits the file, and that push redeploys. It's a bot commit to `main` every day, so `git pull --rebase` before pushing. `prebuild` runs `scores:fill-missing`, so a batch pushed between refreshes ranks as New instead of sinking.
+- **Refresh**: `.github/workflows/refresh-scores.yml` runs `npm run scores:generate` (Neon → file) daily, as the last job of `sync-neon.yml` (right after the Sheets→Neon sync, see below), and commits the file, and that push redeploys. It's a bot commit to `main` every day, so `git pull --rebase` before pushing. `prebuild` runs `scores:fill-missing`, so a batch pushed between refreshes ranks as New instead of sinking.
 - Capped grids (themes/collections, 48–60 slots) can fill entirely with Proven images, so New images get their exposure on the uncapped category pages.
 - `/api/calculate-scores` and `/api/popular/images` just read the file. Don't reintroduce a second formula.
 
@@ -259,23 +259,29 @@ Bookshelves and Wall Shelves are "merged" categories — they combine bright/dar
 ## Analytics → Neon (queryable mirror)
 
 First-party analytics land in a **Google Sheet** (`GOOGLE_SHEET_ID`) — events queue in
-Redis and `pages/api/cron/flush-analytics.js` batch-appends them once daily (Vercel cron, 00:00 UTC). That
+Redis and `pages/api/cron/flush-analytics.js` batch-appends them (≤1,000 rows per call) — called
+daily by the Vercel cron (00:00 UTC) and during the day by an external cron-job.org job. That
 sheet remains the **system of record** for the existing admin dashboards. For
 querying/joins we mirror it into **Neon Postgres** (same pattern as the sister sites
 rightdumpster / remodelcalculators: numbered SQL migrations tracked in a `_migrations`
 table, idempotent upsert-by-hash that keeps a verbatim `source_data jsonb` per row).
 
 **Neon is kept current by a scheduled batch sync (once daily):**
-1. **Scheduled reconciliation (primary).** `.github/workflows/sync-neon.yml` runs
-   `npm run data:sync` **once daily at 05:17 UTC** to pull all new Analytics/Email/Review
+1. **Daily reconciliation (primary).** `.github/workflows/sync-neon.yml` runs
+   `npm run data:sync` **once daily** to pull all new Analytics/Email/Review
    rows from the Sheet into Neon and refresh tables with no live-write endpoint
    (`licensing_inquiries`). GitHub Actions, not a Vercel cron (Hobby plan caps those).
    The job is capped at `timeout-minutes` so a future slowdown fails fast and visibly
    instead of creeping back toward the hour mark that broke it in Sept 2026.
-   Daily matches the Sheet's own flush (Vercel cron, daily 00:00 UTC), so this loses no
-   data a faster path would have captured — and it lets Neon **auto-suspend (scale to
-   zero) between runs** instead of being kept awake. 05:17 UTC is deliberately after
-   that flush and before `refresh-scores.yml` (06:47 UTC), which reads Neon.
+   Once daily loses no rows (the watermark picks up everything since the last run);
+   Neon just lags by up to a day, and it **auto-suspends (scales to zero) between runs**.
+   **Trigger:** the daily Vercel cron run of `flush-analytics` (identified by its
+   `vercel-cron/1.0` user agent) dispatches the workflow via [lib/dispatchNeonSync.js](lib/dispatchNeonSync.js)
+   — needs `GH_DISPATCH_TOKEN` in Vercel env (fine-grained GitHub token, this repo
+   only, **Actions: Read and write**). GitHub's own `schedule` trigger fired 5–20 hours
+   late here, so the workflow's 05:17 UTC schedule is only a **fallback**: its `gate`
+   job skips it if a dispatched run succeeded in the last 20h. After a successful sync,
+   the workflow's `scores` job calls `refresh-scores.yml` (reusable; no schedule of its own).
 2. **Live dual-write (OPT-IN, off by default).** The tracking + form endpoints *can*
    write each event straight to Neon at request time via `lib/neonEvents.mjs` (the
    `@neondatabase/serverless` HTTP driver). Wired into the 5 analytics endpoints
