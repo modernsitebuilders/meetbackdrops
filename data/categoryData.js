@@ -183,6 +183,8 @@ const IMAGES_BOOKSHELVES_BRIGHT = [
   { filename: 'cozy-room-filled-bookshelves-comfortable-chair-natural-light-6aa5a7b8.webp', title: 'Bookshelves Bright Background 179' },
   { filename: 'well-lit-bookshelf-filled-various-books-decorative-items-7976c92c.webp', title: 'Bookshelves Bright Background 180' },
   { filename: 'bookshelves-filled-various-books-illuminated-wall-sconce-314fb0e5.webp', title: 'Bookshelves Bright Background 181' },
+  { filename: 'office-wall-framed-painting-bookshelf-designed-professional-8328a6ae.webp', title: 'Bookshelves Bright Background 182' },
+  { filename: 'light-colored-vertical-panel-wall-framed-artwork-small-shelf-4f209d59.webp', title: 'Bookshelves Bright Background 183' },
 ];
 
 // bookshelves-dark: 51 images
@@ -347,6 +349,7 @@ const IMAGES_WALL_SHELVES_BRIGHT = [
   { filename: 'wooden-bookshelves-illuminated-warm-lighting-filled-various-107308d8.webp', title: 'Wall Shelves Bright Background 105' },
   { filename: 'wooden-bookshelves-filled-various-books-illuminated-natural-d8bb0cd1.webp', title: 'Wall Shelves Bright Background 106' },
   { filename: 'wall-shelves-potted-plants-books-against-textured-white-wall-c36c86ed.webp', title: 'Wall Shelves Bright Background 107' },
+  { filename: 'softly-textured-wall-natural-light-plants-creating-calm-ca9bea98.webp', title: 'Wall Shelves Bright Background 108' },
 ];
 
 // wall-shelves-dark: 64 images
@@ -812,6 +815,23 @@ const IMAGES_OFFICE_SPACES = [
   { filename: 'sophisticated-office-space-green-walls-artwork-leather-2324813e.webp', title: 'Office Space Background 392' },
   { filename: 'luxurious-executive-office-dark-wood-shelves-filled-books-79697284.webp', title: 'Office Space Background 393' },
   { filename: 'modern-boardroom-large-wooden-table-stylish-chairs-ambient-77a7b814.webp', title: 'Office Space Background 394' },
+  { filename: 'sophisticated-wood-paneled-wall-arch-floral-arrangement-7b03b4ac.webp', title: 'Office Space Background 395' },
+  { filename: 'dark-wood-paneling-framed-red-artwork-creating-professional-b9f3e911.webp', title: 'Office Space Background 396' },
+  { filename: 'textured-dark-wall-framed-artwork-soft-lighting-designed-b99be79c.webp', title: 'Office Space Background 397' },
+  { filename: 'sophisticated-green-paneling-framed-floral-artwork-designed-7db383ac.webp', title: 'Office Space Background 398' },
+  { filename: 'textured-green-wall-framed-artwork-soft-lighting-designed-36b81e0c.webp', title: 'Office Space Background 399' },
+  { filename: 'sophisticated-wood-paneled-wall-framed-artwork-soft-lighting-fd25a819.webp', title: 'Office Space Background 400' },
+  { filename: 'warm-wooden-paneling-framed-picture-soft-shadows-creating-dce682a3.webp', title: 'Office Space Background 401' },
+  { filename: 'elegant-wood-paneled-wall-framed-maps-designed-professional-7d5ea057.webp', title: 'Office Space Background 402' },
+  { filename: 'sophisticated-office-space-dark-paneling-framed-artwork-c622f030.webp', title: 'Office Space Background 403' },
+  { filename: 'sophisticated-red-paneled-wall-framed-artwork-designed-c42b5437.webp', title: 'Office Space Background 404' },
+  { filename: 'warm-wood-paneling-vintage-map-small-plant-creating-7fbd6fd4.webp', title: 'Office Space Background 405' },
+  { filename: 'elegant-wood-paneled-wall-framed-painting-suitable-corporate-76e29b58.webp', title: 'Office Space Background 406' },
+  { filename: 'textured-wood-wall-ambient-lighting-framed-artwork-designed-80fd6ee6.webp', title: 'Office Space Background 407' },
+  { filename: 'refined-wood-paneling-framed-artwork-illuminated-shelves-5759f1ad.webp', title: 'Office Space Background 408' },
+  { filename: 'elegant-wood-paneling-framed-botanical-art-providing-warm-60a69b40.webp', title: 'Office Space Background 409' },
+  { filename: 'sophisticated-dark-wood-paneling-framed-artwork-illuminated-4621b790.webp', title: 'Office Space Background 410' },
+  { filename: 'intricately-detailed-wall-soft-shadows-floral-arrangement-fa049ca0.webp', title: 'Office Space Background 411' },
 ];
 
 // home-office: 100 images
@@ -994,6 +1014,7 @@ const IMAGES_HOME_OFFICE = [
   { filename: 'bright-home-office-desk-bookshelves-large-windows-ac8e75f8.webp', title: 'Home Office Background 176' },
   { filename: 'cozy-library-wooden-shelves-filled-books-desk-natural-light-1c1a9057.webp', title: 'Home Office Background 177' },
   { filename: 'cozy-home-office-wooden-desk-bookshelves-filled-books-warm-94afb727.webp', title: 'Home Office Background 178' },
+  { filename: 'bright-home-office-window-potted-flowers-clean-wall-designed-77ee5170.webp', title: 'Home Office Background 179' },
 ];
 
 // living-rooms: 39 images
@@ -1784,6 +1805,12 @@ const IMAGES_VALENTINES_BACKGROUNDS = [
   { filename: 'modern-office-space-heart-themed-wall-design-shades-pink-red-dbde5efe.webp', title: 'Valentines Background 32' },
   { filename: 'modern-living-room-soft-pink-chairs-white-sofa-decorative-154708a4.webp', title: 'Valentines Background 33' },
   { filename: 'cozy-home-office-wooden-desk-bookshelves-vase-flowers-d4b9a465.webp', title: 'Valentines Background 34' },
+  { filename: 'soft-pink-wall-floral-arrangement-vase-small-gift-box-ledge-9fc7d520.webp', title: 'Valentines Background 35' },
+  { filename: 'dark-green-wall-decorative-holiday-wreath-wall-sconce-9b602784.webp', title: 'Valentines Background 36' },
+  { filename: 'burgundy-paneled-wall-framed-painting-vase-red-roses-f38a54db.webp', title: 'Valentines Background 37' },
+  { filename: 'textured-wall-floral-accents-soft-shadows-designed-corporate-8f3a70c0.webp', title: 'Valentines Background 38' },
+  { filename: 'warm-wood-paneling-subtle-texture-window-small-vase-flowers-2e61b71f.webp', title: 'Valentines Background 39' },
+  { filename: 'softly-textured-wall-natural-light-casting-shadows-window-37ead246.webp', title: 'Valentines Background 40' },
 ];
 
 // easter-backgrounds: 78 images
@@ -1901,6 +1928,10 @@ const IMAGES_SPRING_BACKGROUNDS = [
   { filename: 'lush-green-meadow-dotted-colorful-wildflowers-under-soft-26108367.webp', title: 'Spring Background 83' },
   { filename: 'interior-greenhouse-rows-plants-benches-large-windows-a8ebbfdc.webp', title: 'Spring Background 87' },
   { filename: 'modern-boardroom-large-glass-windows-showcasing-lush-d66fbf2c.webp', title: 'Spring Background 94' },
+  { filename: 'soft-blue-wall-round-mirror-vase-lilacs-illuminated-natural-a562d4fe.webp', title: 'Spring Background 37' },
+  { filename: 'soft-green-textured-wall-window-showing-floral-scenery-3941a709.webp', title: 'Spring Background 38' },
+  { filename: 'soft-green-wall-natural-light-casting-shadows-small-vase-7c4ba1ac.webp', title: 'Spring Background 39' },
+  { filename: 'neutral-wall-soft-shadows-window-flowers-creating-calm-0ba608b2.webp', title: 'Spring Background 40' },
 ];
 
 // summer-backgrounds: 66 images
@@ -2442,6 +2473,28 @@ const IMAGES_NEUTRAL_BACKGROUNDS = [
   { filename: 'textured-wood-wall-vertical-slats-floral-arrangement-corner-b2069d63.webp', title: 'Neutral & Plain Walls Background 169' },
   { filename: 'soft-green-wall-textured-finish-natural-light-streaming-ed9bbe95.webp', title: 'Neutral & Plain Walls Background 170' },
   { filename: 'neutral-wall-shelves-books-vase-designed-professional-10bebab5.webp', title: 'Neutral & Plain Walls Background 171' },
+  { filename: 'neutral-wall-soft-texture-shadows-window-greenery-corporate-66fc95bc.webp', title: 'Neutral & Plain Walls Background 172' },
+  { filename: 'neutral-wall-window-showcasing-greenery-outside-providing-72b9f666.webp', title: 'Neutral & Plain Walls Background 173' },
+  { filename: 'softly-textured-wall-abstract-art-piece-providing-neutral-696372d4.webp', title: 'Neutral & Plain Walls Background 174' },
+  { filename: 'soft-blue-wall-framed-ocean-artwork-designed-professional-74814d81.webp', title: 'Neutral & Plain Walls Background 175' },
+  { filename: 'soft-green-wall-elegant-paneling-framed-botanical-artwork-f057c04b.webp', title: 'Neutral & Plain Walls Background 176' },
+  { filename: 'textured-wall-large-abstract-artwork-one-side-minimal-decor-48674c2c.webp', title: 'Neutral & Plain Walls Background 177' },
+  { filename: 'textured-neutral-wall-framed-artwork-designed-professional-92fe2ea2.webp', title: 'Neutral & Plain Walls Background 178' },
+  { filename: 'warm-subtly-textured-neutral-wall-soft-shadow-corporate-438d4a7d.webp', title: 'Neutral & Plain Walls Background 179' },
+  { filename: 'textured-neutral-wall-framed-black-white-artwork-corporate-688d29cf.webp', title: 'Neutral & Plain Walls Background 180' },
+  { filename: 'textured-wall-floral-arrangement-vase-providing-serene-b9c289b1.webp', title: 'Neutral & Plain Walls Background 181' },
+  { filename: 'warm-toned-textured-wall-floral-arrangement-one-side-69d67ff7.webp', title: 'Neutral & Plain Walls Background 182' },
+  { filename: 'soft-green-wall-decorative-paneling-window-showcasing-76da8054.webp', title: 'Neutral & Plain Walls Background 183' },
+  { filename: 'warm-toned-textured-wall-soft-shadows-small-vase-flowers-27d02301.webp', title: 'Neutral & Plain Walls Background 184' },
+  { filename: 'textured-neutral-wall-soft-shadows-natural-light-window-c5b22609.webp', title: 'Neutral & Plain Walls Background 185' },
+  { filename: 'softly-textured-neutral-wall-natural-light-casting-shadows-125af707.webp', title: 'Neutral & Plain Walls Background 186' },
+  { filename: 'warm-toned-textured-wall-soft-shadows-natural-light-creating-d47519cd.webp', title: 'Neutral & Plain Walls Background 187' },
+  { filename: 'textured-wall-floral-arrangement-candle-ledge-large-window-080b3631.webp', title: 'Neutral & Plain Walls Background 188' },
+  { filename: 'textured-warm-toned-wall-soft-lighting-subtle-shadows-d8d33ae1.webp', title: 'Neutral & Plain Walls Background 189' },
+  { filename: 'white-brick-wall-soft-shadows-vase-flowers-windowsill-44e66458.webp', title: 'Neutral & Plain Walls Background 190' },
+  { filename: 'textured-wall-soft-shadows-natural-light-vase-yellow-flowers-684f500c.webp', title: 'Neutral & Plain Walls Background 191' },
+  { filename: 'textured-white-wall-decorative-molding-gold-framed-mirror-8cb7a626.webp', title: 'Neutral & Plain Walls Background 192' },
+  { filename: 'bright-white-wall-arched-window-vase-flowers-creating-calm-3b6a9c38.webp', title: 'Neutral & Plain Walls Background 193' },
 ];
 
 
