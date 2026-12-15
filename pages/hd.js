@@ -1224,7 +1224,7 @@ export default function Premium({ reviewsData }) {
           }}
         >
           <strong style={{ fontWeight: 700 }}>Not sure about the quality?</strong>{' '}
-          Try a free 4K background on your next call →
+          Try a free background on your next call →
         </Link>
       )}
 
@@ -1356,12 +1356,12 @@ export default function Premium({ reviewsData }) {
         }}>
           <div><span style={{ color: '#9a6a3a', marginRight: '0.5rem' }}>✦</span>Instant Download</div>
           <div><span style={{ color: '#9a6a3a', marginRight: '0.5rem' }}>✦</span>No Watermark</div>
-          <div><span style={{ color: '#9a6a3a', marginRight: '0.5rem' }}>✦</span>4K · 2912×1632</div>
+          <div><span style={{ color: '#9a6a3a', marginRight: '0.5rem' }}>✦</span>4× the Pixels · 2912×1632</div>
           <div><span style={{ color: '#9a6a3a', marginRight: '0.5rem' }}>✦</span>Lifetime Use</div>
         </div>
       </section>
 
-      {/* Why 4K — funnel reinforcement between hero and grid */}
+      {/* Why HD — funnel reinforcement between hero and grid */}
       <section style={{
         background: '#fafaf7',
         borderBottom: '1px solid #e6e2dc',
@@ -1376,7 +1376,7 @@ export default function Premium({ reviewsData }) {
             fontWeight: 600,
             marginBottom: '1rem',
           }}>
-            Why 4K, in plain English
+            Why HD, in plain English
           </div>
           <p style={{
             fontFamily: "'Fraunces', Georgia, serif",

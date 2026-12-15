@@ -197,8 +197,8 @@ def build_descriptive(text: str) -> str:
     return "-".join(picked) if picked else "image"
 
 
-def convert_to_webp(src_path: str) -> bytes:
-    img = Image.open(src_path).convert("RGB")
+def _fit_free_size(img):
+    """Center-crop to the free aspect ratio and resize to the free size (1456x816)."""
     tr = WEBP_WIDTH / WEBP_HEIGHT
     sr = img.width / img.height
     if sr > tr:
@@ -207,8 +207,29 @@ def convert_to_webp(src_path: str) -> bytes:
     elif sr < tr:
         nh = int(img.width / tr); top = (img.height - nh) // 2
         img = img.crop((0, top, img.width, top + nh))
-    img = img.resize((WEBP_WIDTH, WEBP_HEIGHT), Image.LANCZOS)
+    return img.resize((WEBP_WIDTH, WEBP_HEIGHT), Image.LANCZOS)
+
+
+def convert_to_webp(src_path: str) -> bytes:
+    img = _fit_free_size(Image.open(src_path).convert("RGB"))
     buf = BytesIO(); img.save(buf, format="WEBP", quality=WEBP_QUALITY, method=6)
+    return buf.getvalue()
+
+
+def free_png_bytes(src_path: str) -> bytes:
+    """The free-tier PNG, capped at 1456x816 whatever size Midjourney outputs.
+
+    The free download must never exceed the free size: a 4K upscale (or a larger
+    default render) landing in ~/Downloads would otherwise be published free and
+    undercut the paid HD Edition. A file already at 1456x816 ships byte-for-byte.
+    The local source file is left untouched, so a larger master stays available
+    for the HD workflow.
+    """
+    with Image.open(src_path) as img:
+        if img.size == (WEBP_WIDTH, WEBP_HEIGHT):
+            return Path(src_path).read_bytes()
+        out = _fit_free_size(img.convert("RGB"))
+    buf = BytesIO(); out.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
 
 
@@ -348,7 +369,7 @@ def main():
             if not DRY:
                 r2.put_object(Bucket=R2_BUCKET, Key=webp_key, Body=webp,
                               ContentType="image/webp", CacheControl="public, max-age=31536000, immutable")
-                r2.put_object(Bucket=R2_BUCKET, Key=png_key, Body=p.read_bytes(),
+                r2.put_object(Bucket=R2_BUCKET, Key=png_key, Body=free_png_bytes(str(p)),
                               ContentType="image/png", CacheControl="public, max-age=31536000, immutable")
                 p.rename(p.parent / png_name)
 
