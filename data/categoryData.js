@@ -2601,7 +2601,7 @@ export const categoryInfo = {
   'christmas-backgrounds': {
     name: 'Christmas Backgrounds',
     description: 'Festive Christmas backgrounds with holiday decorations for seasonal video calls',
-    seoDescription: '90+ free Christmas virtual backgrounds for Zoom, Teams & Google Meet. Festive 2025 holiday backgrounds - no signup, no watermarks.',
+    seoDescription: '200+ free Christmas virtual backgrounds for Microsoft Teams, Zoom & Google Meet. Cozy trees, fireplaces & festive offices. No signup, no watermarks.',
     images: IMAGES_CHRISTMAS_BACKGROUNDS
   },
 
