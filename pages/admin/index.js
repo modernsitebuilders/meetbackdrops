@@ -190,7 +190,7 @@ function Dashboard({ d, loading, trendField, setTrendField, heatField, setHeatFi
     <main style={{ opacity: loading ? 0.55 : 1, transition: 'opacity .2s' }}>
       <p className="freshness muted small">
         Last {periodName} vs the {periodName} before · human traffic only (bots excluded) · data through <b className="ink">{anchorEt} ET</b>
-        {' '}(Neon syncs from the Sheet every 6h){d.cached ? ' · cached' : ''}
+        {' '}(Neon syncs from the Sheet once a day){d.cached ? ' · cached' : ''}
         {d.prevIncomplete ? <span className="warn-text"> · Tracking starts {new Date(d.dataStart).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}, so the previous period is only partly covered. Ignore its deltas.</span> : null}
         {d.errors?.length ? <span className="warn-text"> · {d.errors.length} query error(s): {d.errors.join('; ')}</span> : null}
       </p>

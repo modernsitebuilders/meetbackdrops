@@ -1,7 +1,7 @@
 // /api/admin/insights?days=30
 //
 // One-shot data feed for the /admin insights dashboard. Reads the Neon mirror of
-// the analytics sheet (kept current by the 4x/day sync, so it lags up to ~6h) and,
+// the analytics sheet (kept current by the once-daily sync, so it lags up to ~a day) and,
 // when a Stripe key is present, real charge totals from Stripe.
 //
 // Conventions shared with scripts/data-platform/insights.mjs:
@@ -12,6 +12,8 @@
 //
 // Windows are anchored on the newest event in Neon (not wall-clock now), so the
 // current and previous periods are the same length even though the sync lags.
+// The Stripe revenue windows use the same anchor, so the Revenue card and the
+// "bought" count always cover the same sales.
 //
 // Auth: open in `next dev`. In production it requires ADMIN_DASHBOARD_KEY (sent as
 // the x-admin-key header by the page); without that env var it refuses to serve.
@@ -388,7 +390,9 @@ async function stripeRevenue(days, anchor) {
   // checkout flow is in — test-mode charges aren't revenue.
   if (!key || !/^(sk|rk)_live_/.test(key)) return { available: false };
   const stripe = new Stripe(key);
-  const end = Math.floor(Date.now() / 1000);
+  // End on the Neon anchor, not wall-clock now: Neon lags the live site by up to a
+  // day, and a now-based window drifted past sales the "bought" count still showed.
+  const end = Math.floor(new Date(anchor).getTime() / 1000);
   const yearAgo = end - 365 * 86400;
   // The Stripe account is shared with other sites (WolfResume, PromptDynamo), so
   // only count charges whose checkout session is ours (metadata.site, the same
